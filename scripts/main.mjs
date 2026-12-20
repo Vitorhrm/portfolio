@@ -23,10 +23,17 @@ const contact = await start("./contact.mjs", (module) => {
 const game = await start("./features/game.mjs", (module) =>
   module.initGame(get("game-dialog")),
 );
+const telemetry = await start("./features/telemetry-session.mjs", (module) =>
+  module.createTelemetryController(),
+);
 await Promise.all([
+  start("./features/scene.mjs", (module) => module.initScene(telemetry)),
+  start("./features/mini-map.mjs", (module) => module.initMiniMap()),
   start("./features/areas.mjs", (module) => module.initAreas(get("area-tool"))),
   start("./features/ticket.mjs", (module) => module.initTicket(get("chamado"))),
-  start("./features/agro.mjs", (module) => module.initAgro(get("agro-demo"))),
+  start("./features/agro.mjs", (module) =>
+    module.initAgro(get("agro-demo"), telemetry),
+  ),
   start("./features/investigation.mjs", (module) =>
     module.initLab(get("investigacao")),
   ),

@@ -21,7 +21,6 @@ function cancelAll() {
 preference?.addEventListener("change", () => {
   if (preference?.matches) {
     cancelAll();
-    document.getElementById("hero-product")?.classList.remove("signal-run");
   }
 });
 
@@ -59,38 +58,6 @@ export function fade(element, duration = durations.change) {
   );
 }
 
-export function animatePreview(mode, initial = false) {
-  const product = document.getElementById("hero-product");
-  if (!product || preference.matches) return;
-  product.classList.remove("signal-run");
-  if (mode === "telemetry") {
-    if (initial) {
-      product.classList.add("signal-run");
-      animate(
-        product.querySelector(".signal-flow"),
-        [{ opacity: 0.7 }, { opacity: 1 }],
-        durations.signal,
-      );
-    } else {
-      fade(product.querySelector("#preview-telemetry"));
-    }
-  } else if (mode === "ticket") {
-    fade(product.querySelector("#preview-ticket"));
-    animate(
-      product.querySelector(".preview-response"),
-      [
-        { opacity: 0.65, transform: "translateX(-9px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      initial ? 950 : 280,
-    );
-  } else if (mode === "infra") {
-    animateBars(product.querySelector("#preview-infra"));
-  } else {
-    fade(product.querySelector("#preview-frontend"));
-  }
-}
-
 function animateBars(root) {
   root?.querySelectorAll(".bar").forEach((bar, index) => {
     animate(
@@ -126,8 +93,6 @@ export function initReveal() {
     { threshold: 0.18 },
   );
   document
-    .querySelectorAll(
-      ".architecture-figure,.minor-inner figure,.sheet,#investigacao .wifi-chart",
-    )
+    .querySelectorAll(".minor-inner figure,.sheet,#investigacao .wifi-chart")
     .forEach((item) => observer.observe(item));
 }

@@ -1,12 +1,12 @@
 import { canonicalHref } from "../navigation.mjs";
-import { animatePreview, fade } from "../motion.mjs";
+import { fade } from "../motion.mjs";
 
 export const areas = Object.freeze({
   "": {
     label: "Geral",
     mode: "telemetry",
-    preview: "AgroSense / Telemetria",
-    cta: "Explorar meus projetos",
+    preview: "Simulação do AgroSense",
+    cta: "Ver projetos",
     target: "#projetos",
     links: [{ label: "API Java", target: "#chamado" }],
   },
@@ -17,9 +17,6 @@ export const areas = Object.freeze({
     cta: "Testar a API Java",
     target: "#chamado",
     title: "Uma requisição, uma transição protegida.",
-    code: "200 OK",
-    status: "IN_PROGRESS",
-    current: 1,
     response: "O histórico só muda quando a próxima etapa é válida.",
     links: [
       { label: "API Java", target: "#chamado" },
@@ -33,9 +30,6 @@ export const areas = Object.freeze({
     cta: "Testar uma transição",
     target: "#chamado",
     title: "Um 409 protege a ordem do atendimento.",
-    code: "409 Conflict",
-    status: "RESOLVED",
-    current: 0,
     response: "Tentar resolver a partir de OPEN retorna 409.",
     links: [
       { label: "Teste MockMvc", anchor: "java-test" },
@@ -88,20 +82,11 @@ export function initAreas(root) {
       radio.checked = radio.value === value;
     });
     document.getElementById("preview-label").textContent = area.preview;
-    document.querySelectorAll(".preview-content").forEach((panel) => {
+    document.querySelectorAll(".preview-context").forEach((panel) => {
       panel.hidden = panel.id !== "preview-" + area.mode;
     });
     if (area.mode === "ticket") {
       document.getElementById("preview-ticket-title").textContent = area.title;
-      document.getElementById("preview-http-code").textContent = area.code;
-      document.getElementById("preview-body").textContent = JSON.stringify({
-        status: area.status,
-      });
-      document
-        .querySelectorAll(".preview-states span")
-        .forEach((item, index) =>
-          item.classList.toggle("active", index === area.current),
-        );
       document.getElementById("preview-http-message").textContent =
         area.response;
     }
@@ -118,7 +103,8 @@ export function initAreas(root) {
       summary.append(link);
     }
     if (!initial) fade(summary);
-    animatePreview(area.mode, initial);
+    document.getElementById("area-current").textContent = area.label;
+    if (!initial) fade(document.getElementById("preview-" + area.mode));
   }
   radios.forEach((radio) =>
     radio.addEventListener("change", () => {

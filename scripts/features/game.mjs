@@ -65,6 +65,8 @@ export function initGame(dialog) {
       dot.setAttribute("aria-hidden", "true");
       button.append(dot);
     });
+    if (vitoria)
+      document.querySelector(".site-footer").classList.add("network-restored");
     status.textContent = vitoria
       ? "Conexão restabelecida!"
       : "Gire uma peça para conectar os dois lados.";

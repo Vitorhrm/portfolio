@@ -59,6 +59,13 @@ export const catalog = Object.freeze([
   },
   {
     group: "Contato",
+    label: "Contato",
+    target: "#contato",
+    aliases: "conversar email",
+    icon: "arrow",
+  },
+  {
+    group: "Contato",
     label: "Copiar e-mail",
     action: "copy",
     aliases: "email contato",

@@ -42,3 +42,35 @@ export function resend(reading) {
     blocked: false,
   };
 }
+
+export function createTelemetrySession() {
+  let state = { attempts: 0, readings: [], busy: false };
+  const listeners = new Set();
+  function update(next) {
+    state = next;
+    for (const listener of listeners) listener(state);
+  }
+  return {
+    get state() {
+      return state;
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      listener(state);
+      return () => listeners.delete(listener);
+    },
+    send(busy = false) {
+      if (state.busy || state.attempts >= 2) return false;
+      const next =
+        state.attempts === 0 ? initialReading() : resend(state).reading;
+      update({ ...next, busy });
+      return true;
+    },
+    finish() {
+      if (state.busy) update({ ...state, busy: false });
+    },
+    reset() {
+      update({ attempts: 0, readings: [], busy: false });
+    },
+  };
+}

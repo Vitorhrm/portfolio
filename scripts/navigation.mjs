@@ -11,6 +11,8 @@ export function reveal(hash, focus = false) {
   for (let item = target; item; item = item.parentElement) {
     if (item.tagName === "DETAILS") item.open = true;
   }
+  const layer = target.closest("[data-reveal-detail]");
+  if (layer) layer.querySelector("details").open = true;
   if (focus) {
     const heading = target.matches("details")
       ? target.querySelector("summary")
