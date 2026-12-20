@@ -1,0 +1,122 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1040 200"
+  width="1040"
+  height="200"
+>
+  <style>
+    :root {
+      color: #131c2b;
+    }
+    .node {
+      fill: #ffffff;
+      stroke: #a0aab8;
+      stroke-width: 1.5;
+    }
+    .glyph {
+      fill: none;
+      stroke: #006d65;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .path {
+      stroke: #006d65;
+      stroke-width: 2.5;
+      stroke-dasharray: 5 5;
+      fill: none;
+    }
+    .label {
+      fill: currentColor;
+      font:
+        600 15px "Segoe UI",
+        system-ui;
+    }
+    .sub {
+      fill: #475569;
+      font:
+        13px "Segoe UI",
+        system-ui;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color: #f1f5fa;
+      }
+      .node {
+        fill: #151e2c;
+        stroke: #7e93ac;
+      }
+      .glyph,
+      .path {
+        stroke: #65d8c1;
+      }
+      .sub {
+        fill: #b7c3d4;
+      }
+    }
+  </style>
+  <g transform="translate(93 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph"><path d="M-10 25V-22m20 47v-47M-20 2h40" /></g>
+    <text class="label" y="78" text-anchor="middle">Sensor</text>
+    <text class="sub" y="97" text-anchor="middle">Solo</text>
+  </g>
+  <path class="path" d="M154 80h49" />
+  <path class="glyph" d="m194 75 8 5-8 5" />
+  <g transform="translate(264 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph">
+      <rect x="-24" y="-27" width="48" height="54" rx="5" />
+      <rect x="-12" y="-12" width="24" height="24" />
+      <path d="M0-27v-13" />
+    </g>
+    <text class="label" y="78" text-anchor="middle">Estação</text>
+    <text class="sub" y="97" text-anchor="middle">ESP32</text>
+  </g>
+  <path class="path" d="M325 80h49" />
+  <path class="glyph" d="m365 75 8 5-8 5" />
+  <g transform="translate(435 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph">
+      <path d="M0-32v36m-20-24q-12 18 0 36m40-36q12 18 0 36" />
+      <rect x="-18" y="4" width="36" height="24" rx="4" />
+    </g>
+    <text class="label" y="78" text-anchor="middle">Receptor</text>
+    <text class="sub" y="97" text-anchor="middle">ESP32</text>
+  </g>
+  <path class="path" d="M496 80h49" />
+  <path class="glyph" d="m536 75 8 5-8 5" />
+  <g transform="translate(606 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph">
+      <path d="m-8-18-18 18 18 18m16-36 18 18L8 18M7-26l-14 52" />
+    </g>
+    <text class="label" y="78" text-anchor="middle">API</text>
+    <text class="sub" y="97" text-anchor="middle">Node.js</text>
+  </g>
+  <path class="path" d="M667 80h49" />
+  <path class="glyph" d="m707 75 8 5-8 5" />
+  <g transform="translate(777 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph">
+      <ellipse cx="0" cy="-17" rx="27" ry="10" />
+      <path d="M-27-17v34c0 14 54 14 54 0v-34M-27 0c0 14 54 14 54 0" />
+    </g>
+    <text class="label" y="78" text-anchor="middle">Banco</text>
+    <text class="sub" y="97" text-anchor="middle">PostgreSQL</text>
+  </g>
+  <path class="path" d="M838 80h49" />
+  <path class="glyph" d="m878 75 8 5-8 5" />
+  <g transform="translate(948 80)">
+    <rect class="node" x="-61" y="-55" width="122" height="110" rx="12" />
+    <g class="glyph">
+      <rect x="-27" y="-23" width="45" height="36" rx="4" />
+      <path d="M-4 13v13m-15 0h30" />
+      <rect x="14" y="-5" width="18" height="34" rx="4" />
+    </g>
+    <text class="label" y="78" text-anchor="middle">Aplicativo</text>
+    <text class="sub" y="97" text-anchor="middle">Web e Android</text>
+  </g>
+  <text class="sub" x="350" y="45" text-anchor="middle">LoRa</text>
+  <text class="sub" x="521" y="45" text-anchor="middle">HTTPS</text>
+</svg>

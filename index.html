@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#F6F7F9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0C111A"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>Vitor Matias | Java, Spring Boot e QA</title>
+    <meta
+      name="description"
+      content="API Java, testes com MockMvc, automação e AgroSense: projetos e experiência de Vitor Matias."
+    />
+    <meta property="og:title" content="Vitor Matias | Java, Spring Boot e QA" />
+    <meta
+      property="og:description"
+      content="API de chamados, telemetria agrícola e automações em Python."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="assets/icons/marca.svg" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/projects.css" />
+    <link rel="stylesheet" href="styles/print.css" media="print" />
+    <script type="module" src="scripts/main.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#inicio">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="header wrap">
+        <a class="brand" href="#inicio" aria-label="Vitor Matias — início"
+          ><img
+            src="assets/icons/marca.svg"
+            alt=""
+            width="36"
+            height="36"
+          /><span>Vitor Matias</span></a
+        >
+        <nav aria-label="Principal">
+          <a class="nav-projects" href="#projetos">Projetos</a>
+          <a class="nav-experience" href="#experiencia">Experiência</a>
+          <button id="header-print" class="plain nav-cv" type="button" hidden>
+            Currículo
+          </button>
+          <button
+            id="buscar"
+            class="plain search"
+            type="button"
+            hidden
+            aria-label="Buscar ações"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons/icons.svg#search"></use></svg
+            ><span>Buscar</span><kbd>Ctrl K</kbd>
+          </button>
+          <a class="nav-contact" href="#contato"
+            >Contato
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons/icons.svg#arrow"></use></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="inicio">
+      <section class="hero wrap" aria-labelledby="h1">
+        <div class="hero-copy">
+          <div class="identity">
+            <img
+              class="portrait"
+              src="assets/images/vitor.jpg"
+              width="400"
+              height="400"
+              alt="Vitor Matias de terno escuro e gravata vinho"
+              fetchpriority="high"
+            />
+            <div>
+              <p class="eyebrow">Ouro Branco, MG</p>
+              <h1 id="h1">Vitor Matias</h1>
+            </div>
+          </div>
+          <p class="role">Desenvolvedor back-end · Java e Spring Boot</p>
+          <p class="hero-description">
+            Trabalhei mais de três anos em suporte técnico, investigando falhas
+            de rede. Hoje desenvolvo APIs e testo o que acontece quando uma
+            etapa falha ou uma leitura chega duas vezes.
+          </p>
+          <p class="availability">
+            Busco estágio ou vaga júnior em desenvolvimento ou QA.
+          </p>
+          <div class="actions hero-actions">
+            <a id="hero-cta" class="primary" href="#projetos"
+              >Explorar meus projetos
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg
+            ></a>
+            <a id="github-link" href="https://github.com/Vitorhrm"
+              >Ver GitHub
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#external"></use></svg
+            ></a>
+          </div>
+          <a class="hero-impact" href="#experiencia"
+            ><span class="impact-icon"
+              ><svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#check"></use></svg></span
+            ><span
+              ><strong>≈ 1.000 mensagens em um dia.</strong><br />Uma automação
+              Python preparou o lote mensal da equipe.</span
+            ><svg class="icon" aria-hidden="true">
+              <use href="assets/icons/icons.svg#arrow"></use></svg
+          ></a>
+        </div>
+        <div class="hero-product" id="hero-product">
+          <div class="preview-head">
+            <span class="product-label" id="preview-label"
+              >AgroSense / Telemetria</span
+            ><span class="simulation-tag">Exemplo simulado</span>
+          </div>
+          <div id="preview-telemetry" class="preview-content">
+            <p class="preview-title">Uma leitura, do solo à tela.</p>
+            <div class="telemetry-preview">
+              <figure class="station-figure">
+                <img
+                  src="assets/illustrations/station.svg"
+                  width="480"
+                  height="280"
+                  alt="Estação com antena LoRa, placa ESP32 e sensor enterrado no solo"
+                />
+              </figure>
+              <div class="reading-screen">
+                <span class="screen-label">Estação 01</span>
+                <div class="reading-number">1840</div>
+                <span>Leitura bruta</span>
+                <div class="reading-divider"></div>
+                <span class="screen-success"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#check"></use>
+                  </svg>
+                  1 coleta registrada</span
+                >
+              </div>
+            </div>
+            <div
+              class="signal-flow"
+              aria-label="Estação, receptor, API, banco e aplicativo"
+            >
+              <span>Estação</span><i></i><span>Receptor</span><i></i
+              ><span>API</span><i></i><span>Banco</span><i></i><span>App</span>
+            </div>
+            <a class="preview-link" href="#agro-demo"
+              >Acompanhar a leitura
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg
+            ></a>
+          </div>
+          <div id="preview-ticket" class="preview-content" hidden>
+            <p class="preview-title" id="preview-ticket-title">
+              Transições de um chamado
+            </p>
+            <div class="preview-http">
+              <div class="preview-code">
+                <span class="screen-label">Requisição</span
+                ><code>PATCH /api/tickets/{id}/status</code
+                ><code id="preview-body">{"status":"RESOLVED"}</code>
+              </div>
+              <div class="preview-response">
+                <span id="preview-http-code">409 Conflict</span>
+                <p id="preview-http-message">
+                  A ordem de atendimento é protegida.
+                </p>
+              </div>
+            </div>
+            <div class="preview-states">
+              <span class="active">Aberto</span><i></i
+              ><span>Em atendimento</span><i></i><span>Resolvido</span>
+            </div>
+            <a class="preview-link" href="#chamado"
+              >Simular uma transição
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg
+            ></a>
+          </div>
+          <div id="preview-frontend" class="preview-content" hidden>
+            <p class="preview-title">A coleta chega à interface.</p>
+            <div class="device-preview">
+              <div class="device-window">
+                <span class="screen-label">Web · React</span>
+                <div class="device-reading">1840</div>
+                <span>Leitura bruta</span>
+                <div class="device-rule"></div>
+                <span class="screen-success">1 coleta registrada</span>
+              </div>
+              <div class="device-phone">
+                <span class="screen-label">Android</span>
+                <div class="device-reading">1840</div>
+                <span>Leitura bruta</span>
+              </div>
+            </div>
+            <a class="preview-link" href="#agro-app"
+              >Conhecer a interface
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg
+            ></a>
+          </div>
+          <div id="preview-infra" class="preview-content" hidden>
+            <p class="preview-title">Planos diferentes. Um mesmo limite.</p>
+            <p class="screen-label">Mbps · escala de 0 a 600</p>
+            <div class="wifi-chart preview-chart">
+              <div class="wifi-case">
+                <div class="bar-row">
+                  <span>Plano</span>
+                  <div class="bar-track">
+                    <span class="bar plan v400" data-value="400"></span>
+                  </div>
+                  <strong>400</strong>
+                </div>
+                <div class="bar-row">
+                  <span>Wi-Fi</span>
+                  <div class="bar-track">
+                    <span class="bar measured v298" data-value="298"></span>
+                  </div>
+                  <strong>298</strong>
+                </div>
+              </div>
+              <div class="wifi-case">
+                <div class="bar-row">
+                  <span>Plano</span>
+                  <div class="bar-track">
+                    <span class="bar plan v500" data-value="500"></span>
+                  </div>
+                  <strong>500</strong>
+                </div>
+                <div class="bar-row">
+                  <span>Wi-Fi</span>
+                  <div class="bar-track">
+                    <span class="bar measured v301" data-value="301"></span>
+                  </div>
+                  <strong>301</strong>
+                </div>
+              </div>
+              <div class="wifi-case">
+                <div class="bar-row">
+                  <span>Plano</span>
+                  <div class="bar-track">
+                    <span class="bar plan v600" data-value="600"></span>
+                  </div>
+                  <strong>600</strong>
+                </div>
+                <div class="bar-row">
+                  <span>Wi-Fi</span>
+                  <div class="bar-track">
+                    <span class="bar measured v297" data-value="297"></span>
+                  </div>
+                  <strong>297</strong>
+                </div>
+              </div>
+            </div>
+            <a class="preview-link" href="#investigacao"
+              >Investigar o Wi-Fi
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="projetos" class="wrap section projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Projetos selecionados</p>
+            <h2>Software em prática</h2>
+          </div>
+          <p>Decisões, código e testes que mostram como trabalho.</p>
+        </div>
+        <div id="area-tool" class="area-tool" hidden>
+          <div class="area-row">
+            <fieldset>
+              <legend>Explorar por área</legend>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="area" value="" checked /><span
+                    >Geral</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="area" value="backend" /><span
+                    >Back-end</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="area" value="qa" /><span
+                    >QA</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="area" value="frontend" /><span
+                    >Front-end</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="area" value="infra" /><span
+                    >Infraestrutura</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <button type="button" class="plain" id="copy-area">
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#copy"></use>
+              </svg>
+              Copiar link
+            </button>
+          </div>
+          <div id="area-summary" class="area-summary" aria-live="polite"></div>
+          <p id="area-status" class="feedback" role="status"></p>
+          <span id="local-link-note" class="small muted"
+            >Link de teste nesta máquina.</span
+          >
+        </div>
+
+        <article id="agrosense" class="study-feature">
+          <div class="case-intro">
+            <div>
+              <p class="eyebrow">TCC em desenvolvimento · IFMG</p>
+              <h3 class="case-title">AgroSense — do sensor ao aplicativo</h3>
+              <p>
+                Como acompanhar o solo entre duas visitas à plantação? No TCC,
+                trabalhei na coleta com ESP32, na API, no banco e no aplicativo.
+                O protótipo reúne leituras e previsão do tempo para apoiar o
+                planejamento da irrigação.
+              </p>
+              <div class="actions">
+                <a id="agro-repo" href="https://github.com/Vitorhrm/Agrosense"
+                  >Repositório <span aria-hidden="true">↗</span></a
+                ><a id="agro-web" href="https://agrosense-app.vercel.app/agro/"
+                  >Versão web <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+            <aside class="decision">
+              <span class="decision-label">Decisão de engenharia</span
+              ><strong>Um evento, uma coleta.</strong>
+              <p>
+                O receptor mantém o mesmo <code>event_id</code> em novas
+                tentativas. A restrição de unicidade no PostgreSQL evita uma
+                segunda linha.
+              </p>
+              <a href="#agro-banco">Ver evidência SQL →</a>
+            </aside>
+          </div>
+          <figure class="architecture-figure">
+            <img
+              src="assets/illustrations/agro-flow.svg"
+              width="1040"
+              height="200"
+              alt="Sensor, estação ESP32, receptor ESP32, API Node.js, PostgreSQL e aplicativo web e Android. LoRa e HTTPS conectam os trechos."
+            />
+            <ol class="architecture-mobile">
+              <li>Sensor de solo</li>
+              <li>Estação ESP32 <span>LoRa ↓</span></li>
+              <li>Receptor ESP32 <span>HTTPS ↓</span></li>
+              <li>API Node.js</li>
+              <li>PostgreSQL no Supabase</li>
+              <li>Aplicativo web e Android</li>
+            </ol>
+            <figcaption>
+              Arquitetura do protótipo · coleta e transmissão testadas em
+              bancada.
+            </figcaption>
+          </figure>
+
+          <p class="muted">
+            Protótipo de TCC em desenvolvimento. Coleta e transmissão testadas
+            em bancada. Este percurso é uma simulação.
+          </p>
+          <details id="agro-demo" class="interactive">
+            <summary>
+              Acompanhar a leitura
+              <span class="summary-tag">6 etapas · exemplo simulado</span>
+            </summary>
+            <p>Simulação local de uma coleta · ciclo de 15 minutos</p>
+            <ol id="agro-static">
+              <li>Sensor de solo — Exemplo simulado · leitura bruta 1840.</li>
+              <li>
+                Estação ESP32 — A estação organiza os dados da coleta e
+                transmite por LoRa.
+              </li>
+              <li>
+                Receptor ESP32 — O segundo dispositivo recebe o pacote, avalia o
+                sinal e encaminha o JSON por Wi-Fi e HTTPS.
+              </li>
+              <li>
+                API Node.js — A API confere a autorização e valida os dados
+                antes de gravar.
+              </li>
+              <li>
+                PostgreSQL no Supabase — O evento fica registrado uma vez. O
+                identificador único impede duplicação.
+              </li>
+              <li>
+                Aplicativo — A tela de telemetria consulta as leituras
+                autorizadas.
+              </li>
+            </ol>
+            <div id="agro-controls" hidden>
+              <div class="agro-demo-grid">
+                <ol id="agro-steps" class="agro-steps">
+                  <li>
+                    <button data-step="0" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#sensor"></use></svg
+                      ><span>Sensor de solo<small>Coleta</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button data-step="1" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#chip"></use></svg
+                      ><span>Estação ESP32<small>LoRa</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button data-step="2" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#radio"></use></svg
+                      ><span>Receptor ESP32<small>HTTPS</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button data-step="3" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#code"></use></svg
+                      ><span>API Node.js<small>Validação</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button data-step="4" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#database"></use></svg
+                      ><span>PostgreSQL<small>Unicidade</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button data-step="5" type="button">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#monitor"></use></svg
+                      ><span>Aplicativo<small>Telemetria</small></span>
+                    </button>
+                  </li>
+                </ol>
+                <div class="agro-panel">
+                  <p class="eyebrow" id="agro-step-label">Etapa 1 de 6</p>
+                  <h4 id="agro-step-title">Sensor de solo</h4>
+                  <p id="agro-message" role="status"></p>
+                  <div id="agro-reading" hidden class="panel-reading">
+                    <strong>1840</strong><span>Leitura bruta simulada</span>
+                  </div>
+                  <div id="agro-db" hidden>
+                    <p>
+                      <strong>E se a confirmação se perder?</strong> O dado
+                      chegou ao banco, mas o receptor não recebeu a confirmação.
+                    </p>
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Evento</th>
+                          <th>Leitura bruta</th>
+                        </tr>
+                      </thead>
+                      <tbody id="agro-rows">
+                        <tr>
+                          <td>Exemplo 01</td>
+                          <td>1840</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <button id="agro-retry" type="button">
+                      Simular reenvio
+                    </button>
+                    <p id="agro-retry-status" role="status"></p>
+                    <a href="#agro-banco">Ver a regra no SQL →</a>
+                  </div>
+                  <div id="agro-final" hidden>
+                    <p>Esquema ilustrativo da interface de telemetria.</p>
+                    <a href="#agro-app">Ver código da interface →</a>
+                  </div>
+                  <div class="actions step-actions">
+                    <button id="agro-prev" type="button">Anterior</button
+                    ><button id="agro-next" class="primary" type="button">
+                      Avançar →</button
+                    ><button id="agro-reset" class="plain" type="button">
+                      Reiniciar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <ul class="layers">
+            <li>
+              <h4 id="agro-iot">IoT e firmware</h4>
+              <p>
+                A estação ESP32 lê os sensores de solo, temperatura, umidade do
+                ar e pressão. Transmite por LoRa a um segundo ESP32, que
+                encaminha as coletas por Wi-Fi e HTTPS.
+              </p>
+              <a
+                href="https://github.com/Vitorhrm/Agrosense/blob/main/Station/Station.ino"
+                >Código da estação <span aria-hidden="true">↗</span></a
+              >
+              ·
+              <a
+                href="https://github.com/Vitorhrm/Agrosense/blob/main/AccessPoint/AccessPoint.ino"
+                >Código do receptor <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <h4 id="agro-api">Back-end · Node.js</h4>
+              <p>
+                A API em Node.js recebe JSON em <code>POST /api/readings</code>,
+                autentica o envio, valida a coleta e grava os dados. O receptor
+                reutiliza o identificador do evento nas novas tentativas.
+              </p>
+              <a
+                href="https://github.com/Vitorhrm/Agrosense/tree/main/backend/lib"
+                >Ver back-end <span aria-hidden="true">↗</span></a
+              >
+              ·
+              <a
+                href="https://github.com/Vitorhrm/Agrosense/tree/main/backend/test"
+                >Ver testes da API <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <h4 id="agro-banco">Banco de dados</h4>
+              <p>
+                Usei PostgreSQL no Supabase. No esquema inicial,
+                <code>agro_readings</code> guarda as coletas,
+                <code>event_id</code> é único e um índice por estação e horário
+                apoia a consulta do histórico. A tabela usa segurança por linha
+                (RLS).
+              </p>
+              <a
+                id="sql-link"
+                href="https://github.com/Vitorhrm/Agrosense/blob/main/backend/supabase/schema.sql"
+                >Ver esquema SQL <span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <h4 id="agro-app">Front-end web e Android</h4>
+              <p>
+                Usei React e TypeScript na interface, Supabase Auth para a
+                sessão e uma WebView no Android. A tela de telemetria consulta
+                leituras autorizadas. A previsão usa dados do Open-Meteo.
+              </p>
+              <a
+                id="app-link"
+                href="https://github.com/Vitorhrm/Agrosense/tree/main/APP/frontend"
+                >Ver aplicativo <span aria-hidden="true">↗</span></a
+              >
+              ·
+              <a href="https://agrosense-app.vercel.app/agro/"
+                >Abrir versão web <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+          <details class="ficha">
+            <summary aria-label="Como eu penso — AgroSense">
+              Por que manter o identificador em um reenvio?
+            </summary>
+            <dl>
+              <dt>Qual era o problema?</dt>
+              <dd>Como uma leitura do solo chega ao aplicativo?</dd>
+              <dt>Que decisão tomei?</dt>
+              <dd>
+                Separei a estação que coleta do receptor que envia pela
+                internet.
+              </dd>
+              <dt>Onde estava a dificuldade?</dt>
+              <dd>Reenviar uma coleta sem duplicá-la no banco.</dd>
+              <dt>O que o projeto demonstra?</dt>
+              <dd>
+                O mesmo identificador acompanha uma nova tentativa de envio. O
+                banco exige que ele seja único.
+              </dd>
+              <dt>Qual seria o próximo teste?</dt>
+              <dd>
+                Repetir o percurso completo no ambiente atual com referências de
+                solo calibradas.
+              </dd>
+            </dl>
+            <p>
+              No painel de teste, integrei a API da NVIDIA Build para resumir
+              medições sob demanda. O prompt orienta o modelo a não transformar
+              o sinal bruto do solo em porcentagem.
+              <a
+                href="https://github.com/Vitorhrm/Agrosense/blob/main/backend/lib/ai.js"
+                >Ver integração <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </details>
+        </article>
+        <article id="chamado" class="ticket-case">
+          <div class="case-intro">
+            <div>
+              <p class="eyebrow">Projeto de estudo · Java 17 e Spring Boot</p>
+              <h3>API de chamados</h3>
+              <p class="case-question">
+                Já estive dos dois lados de um chamado.
+              </p>
+              <p>
+                No suporte técnico, acompanhei chamados da abertura à solução.
+                Hoje desenvolvo uma API em Java e testo o que acontece quando
+                alguém tenta resolver um chamado sem iniciar o atendimento.
+              </p>
+            </div>
+            <div class="case-evidence">
+              <strong>Testes com MockMvc</strong>
+              <p>Fluxo HTTP, títulos em branco e mudanças inválidas.</p>
+            </div>
+          </div>
+          <div class="ticket-demo">
+            <div class="ticket-workspace">
+              <div class="ticket-heading">
+                <span class="small muted">Chamado fictício</span
+                ><span class="simulation-tag light-tag">Simulação local</span>
+              </div>
+              <h4>Wi-Fi abaixo da velocidade contratada</h4>
+              <ol class="trajectory" id="history">
+                <li class="reached" aria-current="step">
+                  <span class="dot">1</span><span>Aberto</span>
+                </li>
+                <li><span class="dot">2</span><span>Em atendimento</span></li>
+                <li><span class="dot">3</span><span>Resolvido</span></li>
+              </ol>
+              <div id="ticket-controls" hidden>
+                <div class="actions">
+                  <button class="primary" id="ticket-first" type="button">
+                    Tentar resolver agora</button
+                  ><button id="ticket-second" type="button">
+                    Iniciar atendimento</button
+                  ><button id="ticket-reset" class="plain" type="button">
+                    Reiniciar
+                  </button>
+                </div>
+                <p id="ticket-status" role="status">
+                  Chamado aberto. Escolha uma ação.
+                </p>
+              </div>
+              <p id="ticket-static">
+                <strong>409 Conflict</strong> · O chamado continua aberto.
+                Comece o atendimento antes de resolver.
+              </p>
+            </div>
+            <div class="http-panel">
+              <p class="screen-label">Requisição e resposta</p>
+              <div class="http-method">
+                <span>PATCH</span><code>/api/tickets/{id}/status</code>
+              </div>
+              <p class="screen-label">Corpo JSON</p>
+              <pre id="ticket-code">{"status":"RESOLVED"}</pre>
+              <p class="screen-label">Resposta</p>
+              <strong id="ticket-http-status" class="http-status"
+                >409 Conflict</strong
+              >
+              <details id="ticket-http">
+                <summary>O que a API recebe</summary>
+                <p>
+                  Avançar uma etapa ou repetir o status atual é permitido. Pular
+                  uma etapa gera conflito.
+                </p>
+                <a
+                  href="https://github.com/Vitorhrm/spring-docker-app/blob/d054bfd5186d276d53eb04a1c703f78fe6a697d7/src/main/java/com/example/spring_docker_app/TicketController.java#L50-L67"
+                  >Ver regra em Java <span aria-hidden="true">↗</span></a
+                >
+              </details>
+              <a
+                id="java-test"
+                href="https://github.com/Vitorhrm/spring-docker-app/blob/d054bfd5186d276d53eb04a1c703f78fe6a697d7/src/test/java/com/example/spring_docker_app/TicketControllerTest.java#L21-L43"
+                >Ver a asserção no MockMvc ↗</a
+              >
+            </div>
+          </div>
+          <p class="muted">
+            O histórico fica em memória e se perde ao reiniciar a aplicação.
+            Preparei a aplicação para execução com Docker.
+            <a
+              id="java-repo"
+              href="https://github.com/Vitorhrm/spring-docker-app"
+              >Código da API <span aria-hidden="true">↗</span></a
+            >
+          </p>
+          <details class="ficha">
+            <summary aria-label="Como eu penso — Chamados">
+              Como proteger a ordem de atendimento?
+            </summary>
+            <dl>
+              <dt>Qual era o problema?</dt>
+              <dd>Como preservar a ordem de atendimento?</dd>
+              <dt>Que decisão tomei?</dt>
+              <dd>
+                Modelei as transições em Java e usei MockMvc para conferir a
+                resposta HTTP.
+              </dd>
+              <dt>Onde estava a dificuldade?</dt>
+              <dd>Recusar um salto sem alterar o histórico.</dd>
+              <dt>O que o projeto demonstra?</dt>
+              <dd>
+                Repetir o estado atual e pular uma etapa precisam de respostas
+                diferentes.
+              </dd>
+              <dt>Qual seria o próximo teste?</dt>
+              <dd>
+                Verificar o histórico após reiniciar o serviço se houver
+                persistência.
+              </dd>
+            </dl>
+          </details>
+        </article>
+
+        <div class="minor-projects">
+          <article id="mac" class="minor-project">
+            <div class="minor-inner">
+              <div>
+                <h3>MAC-Fabricante · Python</h3>
+                <p>
+                  Dois equipamentos com o mesmo prefixo precisam de duas
+                  consultas? Meu script lê uma planilha, normaliza os endereços
+                  MAC e reaproveita o fabricante salvo no cache local.
+                </p>
+                <a href="https://github.com/Vitorhrm/MAC-Fabricante"
+                  >Ver automação <span aria-hidden="true">↗</span></a
+                >
+              </div>
+              <figure>
+                <img
+                  src="assets/illustrations/prefixo.svg"
+                  width="520"
+                  height="220"
+                  loading="lazy"
+                  alt="Dois endereços com o mesmo prefixo convergem para um cache"
+                />
+                <figcaption>
+                  Exemplo · uma consulta externa bem-sucedida
+                </figcaption>
+              </figure>
+            </div>
+            <details class="ficha">
+              <summary aria-label="Como eu penso — MAC-Fabricante">
+                Por que usar o prefixo OUI?
+              </summary>
+              <dl>
+                <dt>Qual era o problema?</dt>
+                <dd>
+                  Como evitar consultas repetidas para equipamentos do mesmo
+                  fabricante?
+                </dd>
+                <dt>Que decisão tomei?</dt>
+                <dd>
+                  Normalizei os endereços e usei o prefixo OUI como chave do
+                  cache.
+                </dd>
+                <dt>Onde estava a dificuldade?</dt>
+                <dd>Formatos diferentes podem representar o mesmo prefixo.</dd>
+                <dt>O que o projeto demonstra?</dt>
+                <dd>
+                  Um resultado já salvo atende outros endereços com aquele
+                  prefixo.
+                </dd>
+                <dt>Qual seria o próximo teste?</dt>
+                <dd>
+                  Comparar chamadas externas em duas execuções da mesma planilha
+                  de exemplo.
+                </dd>
+              </dl>
+            </details>
+          </article>
+          <article id="conexoes" class="minor-project">
+            <div class="minor-inner">
+              <div>
+                <h3>Conexões SI · JavaScript</h3>
+                <p>
+                  Que disciplinas aproximam um aluno de uma carreira? Desenvolvi
+                  um mapa para comparar caminhos no curso de Sistemas de
+                  Informação do IFMG.
+                </p>
+                <a id="conexoes-web" href="https://vitorhrm.github.io/SADtrab/"
+                  >Explorar mapa <span aria-hidden="true">↗</span></a
+                >
+                ·
+                <a href="https://github.com/Vitorhrm/SADtrab"
+                  >Ver código <span aria-hidden="true">↗</span></a
+                >
+              </div>
+              <figure>
+                <img
+                  src="assets/illustrations/conexoes.svg"
+                  width="520"
+                  height="220"
+                  loading="lazy"
+                  alt="Grafo ilustrativo com disciplinas ligadas a carreiras"
+                />
+                <figcaption>
+                  Projeto estudantil independente · HTML, CSS e JavaScript
+                </figcaption>
+              </figure>
+            </div>
+            <details class="ficha">
+              <summary aria-label="Como eu penso — Conexões SI">
+                Como comparar caminhos no curso?
+              </summary>
+              <dl>
+                <dt>Qual era o problema?</dt>
+                <dd>Como relacionar disciplinas e carreiras?</dd>
+                <dt>Que decisão tomei?</dt>
+                <dd>
+                  Dei três pontos a uma ligação direta e um a uma de apoio para
+                  distinguir os tipos de relação.
+                </dd>
+                <dt>Onde estava a dificuldade?</dt>
+                <dd>
+                  Mostrar por que uma carreira recebeu determinada pontuação.
+                </dd>
+                <dt>O que o projeto demonstra?</dt>
+                <dd>
+                  Uma sugestão por afinidade curricular depende dos critérios
+                  escolhidos.
+                </dd>
+                <dt>Qual seria o próximo teste?</dt>
+                <dd>
+                  Comparar resultados ao variar o peso das disciplinas de apoio.
+                </dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="experiencia" class="section experience-band">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Experiência profissional</p>
+              <h2>De trainee a analista sênior de suporte técnico</h2>
+            </div>
+            <p>OuroNet Telecom · jan/2023 a ago/2026</p>
+          </div>
+          <ol class="career">
+            <li><strong>Trainee</strong><span>jan/23</span></li>
+            <li><strong>Júnior</strong><span>abr/23</span></li>
+            <li><strong>Pleno</strong><span>jun/24</span></li>
+            <li><strong>Sênior</strong><span>ago/25</span></li>
+          </ol>
+          <div class="impact-case">
+            <div>
+              <p class="eyebrow">Automação com Python</p>
+              <h3>Um lote mensal em um dia</h3>
+              <div class="metric">≈ 1.000 <span>mensagens</span></div>
+              <p>
+                Criei um script em Python que removia contatos duplicados e
+                gerava uma planilha pronta para importar. Com ela, a equipe
+                passou a enviar em um dia o lote mensal de cerca de 1.000
+                mensagens.
+              </p>
+            </div>
+            <figure class="sheet">
+              <div class="sheet-flow">
+                <div>
+                  <span>Entrada</span><code>A17</code><code>B04</code
+                  ><code class="duplicate">A17</code>
+                </div>
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#arrow"></use>
+                </svg>
+                <div><span>Saída</span><code>A17</code><code>B04</code></div>
+              </div>
+              <figcaption>
+                Exemplo fictício de remoção de duplicatas.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="experience-grid">
+            <div>
+              <h3>Diagnóstico de Wi-Fi</h3>
+              <p>
+                Clientes com planos diferentes esbarravam em cerca de 300 Mbps
+                no Wi-Fi. Comparei medições e reuni evidências para fabricantes.
+                Participei da atualização da equipe, que depois observou
+                medições próximas de 500 Mbps.
+              </p>
+              <p class="result-pair">
+                <strong>~300</strong
+                ><svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#arrow"></use></svg
+                ><strong>~500 Mbps</strong>
+              </p>
+              <span class="small muted"
+                >Medições observadas pela equipe após a correção.</span
+              >
+            </div>
+            <div id="infra">
+              <h3>Redes e virtualização</h3>
+              <p>
+                Migrei o serviço de arquivos para uma máquina virtual Debian no
+                Proxmox. Com apoio da consultoria, migrei outras quatro VMs.
+                Acompanhei a saúde dos serviços com Zabbix e Grafana.
+              </p>
+            </div>
+          </div>
+          <details id="investigacao" class="interactive investigation">
+            <summary>
+              Investigar um caso parecido
+              <span class="summary-tag">Laboratório de suporte</span>
+            </summary>
+            <p class="lab-context">
+              Exercício de Vitor Matias · números fictícios inspirados em uma
+              investigação de suporte. <a href="#projetos">Projetos</a> ·
+              <a href="#contato">Contato</a>
+            </p>
+            <div class="lab-grid">
+              <figure>
+                <figcaption class="chart-caption">
+                  <strong>Plano contratado × medição via Wi-Fi</strong
+                  ><span>Mbps · escala comum 0–600</span>
+                </figcaption>
+                <div class="wifi-chart">
+                  <div class="wifi-case">
+                    <div class="bar-row">
+                      <span>Plano</span>
+                      <div class="bar-track">
+                        <span class="bar plan v400" data-value="400"></span>
+                      </div>
+                      <strong>400</strong>
+                    </div>
+                    <div class="bar-row">
+                      <span>Wi-Fi</span>
+                      <div class="bar-track">
+                        <span class="bar measured v298" data-value="298"></span>
+                      </div>
+                      <strong>298</strong>
+                    </div>
+                  </div>
+                  <div class="wifi-case">
+                    <div class="bar-row">
+                      <span>Plano</span>
+                      <div class="bar-track">
+                        <span class="bar plan v500" data-value="500"></span>
+                      </div>
+                      <strong>500</strong>
+                    </div>
+                    <div class="bar-row">
+                      <span>Wi-Fi</span>
+                      <div class="bar-track">
+                        <span class="bar measured v301" data-value="301"></span>
+                      </div>
+                      <strong>301</strong>
+                    </div>
+                  </div>
+                  <div class="wifi-case">
+                    <div class="bar-row">
+                      <span>Plano</span>
+                      <div class="bar-track">
+                        <span class="bar plan v600" data-value="600"></span>
+                      </div>
+                      <strong>600</strong>
+                    </div>
+                    <div class="bar-row">
+                      <span>Wi-Fi</span>
+                      <div class="bar-track">
+                        <span class="bar measured v297" data-value="297"></span>
+                      </div>
+                      <strong>297</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-axis">
+                  <span>0</span><span>300</span><span>600</span>
+                </div>
+                <p class="small muted">
+                  Barras com mesma origem, largura e escala.
+                </p>
+                <details class="chart-table">
+                  <summary>Ver tabela de dados</summary>
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Plano</th>
+                        <th scope="col">Medição via Wi-Fi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>400 Mbps</td>
+                        <td>298 Mbps</td>
+                      </tr>
+                      <tr>
+                        <td>500 Mbps</td>
+                        <td>301 Mbps</td>
+                      </tr>
+                      <tr>
+                        <td>600 Mbps</td>
+                        <td>297 Mbps</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </details>
+              </figure>
+              <div class="hypotheses">
+                <h4>O que você verificaria primeiro?</h4>
+                <div id="lab-static">
+                  <details>
+                    <summary>Conferir o plano de um cliente</summary>
+                    <p>
+                      Um cadastro incorreto pode explicar um caso. Como os
+                      outros dois ficaram tão próximos?
+                    </p>
+                  </details>
+                  <details>
+                    <summary>Comparar as três medições</summary>
+                    <p>
+                      Os planos mudam e o limite fica perto de 300 Mbps. Vale
+                      investigar o que os atendimentos têm em comum.
+                    </p>
+                  </details>
+                  <details>
+                    <summary>Verificar o Wi-Fi</summary>
+                    <p>
+                      Distância e interferência podem influenciar. Para comparar
+                      os resultados, eu repetiria o teste em condições
+                      equivalentes.
+                    </p>
+                  </details>
+                </div>
+                <div id="lab-controls" hidden>
+                  <div class="hypothesis-list">
+                    <button type="button" data-lab="plan">
+                      Conferir o plano de um cliente</button
+                    ><button type="button" data-lab="compare">
+                      Comparar as três medições</button
+                    ><button type="button" data-lab="wifi">
+                      Verificar o Wi-Fi
+                    </button>
+                  </div>
+                  <p id="lab-message" role="status"></p>
+                  <button id="lab-reset" class="plain" type="button">
+                    Recomeçar
+                  </button>
+                </div>
+                <details id="lab-outcome">
+                  <summary>Ver como investiguei</summary>
+                  <p>
+                    Comparei medições e reuni evidências para os fabricantes.
+                    Participei da atualização feita pela equipe. Depois,
+                    observamos medições próximas de 500 Mbps.
+                  </p>
+                  <p>
+                    Os três números do exercício, sozinhos, não identificam a
+                    causa.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="tecnologias" class="wrap section">
+        <h2>Tecnologias em prática</h2>
+        <div class="competencies">
+          <article data-area="backend">
+            <h3>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#code"></use>
+              </svg>
+              Back-end e testes
+            </h3>
+            <p>Java 17, Spring Boot, APIs REST, MockMvc, Docker.</p>
+            <a href="#chamado">API de chamados →</a>
+          </article>
+          <article data-area="automation">
+            <h3>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#copy"></use>
+              </svg>
+              Automação
+            </h3>
+            <p>Python, Excel, consumo de APIs, cache local.</p>
+            <a href="#mac">MAC-Fabricante →</a>
+          </article>
+          <article data-area="frontend">
+            <h3>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#chip"></use>
+              </svg>
+              Web e dispositivos
+            </h3>
+            <p>
+              React, TypeScript, Node.js, PostgreSQL, Supabase, ESP32 e LoRa.
+            </p>
+            <a href="#agrosense">AgroSense →</a>
+          </article>
+          <article data-area="infra">
+            <h3>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#radio"></use>
+              </svg>
+              Infraestrutura
+            </h3>
+            <p>Linux, Proxmox, Zabbix e Grafana.</p>
+            <a href="#infra">Experiência →</a>
+          </article>
+        </div>
+        <details class="studies">
+          <summary>Outras ferramentas e estudos</summary>
+          <p>
+            No <a href="#conexoes">Conexões SI</a>, usei HTML, CSS e JavaScript
+            para transformar a grade do curso em um mapa interativo.
+          </p>
+          <p>
+            Em um projeto acadêmico em equipe, configurei Dockerfiles, Docker
+            Compose e Spring Eureka. Contribuí para o pipeline de CI/CD e
+            trabalhei com Scrum e Jira. Uso Git e GitHub para versionar meus
+            projetos.
+          </p>
+          <p>
+            No AgroSense, trabalhei com SQL e PostgreSQL no Supabase. Continuo
+            estudando bancos de dados e planejamento de testes de software.
+          </p>
+        </details>
+      </section>
+      <section id="metodo" class="wrap section method">
+        <div>
+          <p class="eyebrow">Método de trabalho</p>
+          <h2>Como uso IA para aprender e revisar meu trabalho</h2>
+          <p>
+            Divido um assunto em perguntas menores, consulto documentação,
+            comparo soluções e reviso o que a ferramenta propõe.
+          </p>
+        </div>
+        <div class="method-case">
+          <h3>Uma decisão neste portfólio</h3>
+          <ol>
+            <li>
+              <strong>Pergunta</strong>
+              <p>Como uma leitura chega da estação à tela?</p>
+            </li>
+            <li>
+              <strong>Fonte consultada</strong>
+              <p>
+                Firmware, API, esquema SQL e interface no repositório AgroSense.
+              </p>
+            </li>
+            <li>
+              <strong>Decisão</strong>
+              <p>
+                O primeiro plano mostrava principalmente a interface. Pedi a
+                revisão por camada, com um link direto para cada parte do
+                código.
+              </p>
+            </li>
+          </ol>
+          <p class="small muted">
+            No Codex, uso prompts para definir tarefas, skills para orientar
+            design e testes, e conectores via MCP para consultar o código no
+            GitHub.
+          </p>
+          <a href="#agrosense">Ver as quatro camadas →</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-content" id="contato">
+        <div>
+          <p class="eyebrow">Disponível para oportunidades</p>
+          <h2>Vamos conversar?</h2>
+          <p>
+            Busco estágio ou vaga júnior em back-end ou QA. Trabalho remoto no
+            Brasil ou presencial/híbrido em Ouro Branco, Conselheiro Lafaiete e
+            Congonhas.
+          </p>
+          <p class="small">
+            Sistemas de Informação · IFMG Ouro Branco · conclusão prevista para
+            dez/2027.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <span class="small">Meu e-mail</span
+          ><a href="mailto:vitorhrm1@hotmail.com" id="email"
+            >vitorhrm1@hotmail.com</a
+          >
+          <div class="actions">
+            <a class="primary" href="mailto:vitorhrm1@hotmail.com"
+              >Enviar e-mail
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#arrow"></use></svg></a
+            ><button id="copy-email" type="button" hidden>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#copy"></use>
+              </svg>
+              Copiar
+            </button>
+          </div>
+          <p id="email-status" role="status"></p>
+          <div class="actions">
+            <a
+              id="linkedin-link"
+              href="https://www.linkedin.com/in/vitor-hrm-matias/"
+              >LinkedIn
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#external"></use></svg></a
+            ><a id="footer-github" href="https://github.com/Vitorhrm"
+              >GitHub
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#external"></use></svg></a
+            ><button id="print" class="plain" type="button" hidden>
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons/icons.svg#print"></use>
+              </svg>
+              Imprimir currículo
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <details id="sobre-site">
+          <summary>Como este site foi construído</summary>
+          <p>
+            HTML, CSS e módulos JavaScript permitem leitura sem scripts e
+            simulações locais. Tema automático, movimento reduzido e controles
+            de teclado fazem parte da interface. Vitor definiu a direção e
+            revisou o plano com IA; testes Node cobrem regras locais e
+            Playwright percorre a interface.
+          </p>
+          <button id="open-game" class="plain" type="button" hidden>
+            Abrir desafio de rede →
+          </button>
+        </details>
+        <div class="footer-mark">
+          <button
+            id="mark"
+            class="plain"
+            type="button"
+            aria-label="Marca VM — desafio de rede"
+            hidden
+          >
+            <img
+              src="assets/icons/marca.svg"
+              width="40"
+              height="40"
+              alt=""
+            /></button
+          ><span id="mark-status" role="status"></span>
+        </div>
+      </div>
+    </footer>
+    <dialog id="search-dialog" aria-labelledby="search-title">
+      <div class="dialog-header">
+        <h2 id="search-title">O que você quer fazer?</h2>
+        <button
+          id="search-close"
+          class="plain"
+          type="button"
+          aria-label="Fechar busca"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons/icons.svg#close"></use>
+          </svg>
+        </button>
+      </div>
+      <div class="search-field">
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons/icons.svg#search"></use></svg
+        ><label class="sr-only" for="query">Buscar ações</label
+        ><input
+          id="query"
+          type="search"
+          autocomplete="off"
+          placeholder="Busque projeto, tecnologia ou ação"
+        />
+      </div>
+      <p id="search-count" class="small muted" role="status"></p>
+      <div id="results"></div>
+      <p class="search-hint small muted">
+        ↑ ↓ navegar · Enter abrir · Esc fechar
+      </p>
+    </dialog>
+    <dialog id="game-dialog" aria-labelledby="game-title">
+      <div class="dialog-header">
+        <h2 id="game-title">Reconecte a rede</h2>
+        <button id="game-close" type="button" aria-label="Fechar desafio">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons/icons.svg#close"></use>
+          </svg>
+        </button>
+      </div>
+      <p>Gire as peças para levar o sinal da origem ao destino.</p>
+      <div class="network">
+        <span class="origin">Origem</span>
+        <div
+          id="grid"
+          class="grid"
+          role="group"
+          aria-label="Grade de rede"
+        ></div>
+        <span class="destination">Destino</span>
+      </div>
+      <p id="game-status" role="status"></p>
+      <div class="actions">
+        <button id="game-reset" type="button">Reiniciar</button
+        ><button id="game-return" type="button" hidden>
+          Voltar ao portfólio
+        </button>
+      </div>
+    </dialog>
+    <section class="print-only">
+      <h2 class="cv-name">Vitor Henrique Ribeiro Matias</h2>
+      <p class="cv-role">
+        Back-end · Java e Spring Boot · QA | Ouro Branco, MG
+      </p>
+      <p>
+        Estágio ou vaga júnior · Remoto no Brasil ou presencial/híbrido em Ouro
+        Branco, Conselheiro Lafaiete e Congonhas.
+      </p>
+      <p>
+        vitorhrm1@hotmail.com<br />https://github.com/Vitorhrm<br />https://www.linkedin.com/in/vitor-hrm-matias/
+      </p>
+      <h2>Experiência profissional</h2>
+      <h3>Suporte técnico · OuroNet Telecom · jan/2023 a ago/2026</h3>
+      <p>Trainee jan/23 → Júnior abr/23 → Pleno jun/24 → Sênior ago/25</p>
+      <ul>
+        <li>
+          Automatizei a preparação de planilhas de renovação com Python,
+          extração de dados e remoção de duplicatas. A equipe passou a enviar
+          cerca de 1.000 mensagens de WhatsApp em um dia.
+        </li>
+        <li>
+          Comparei medições de Wi-Fi e reuni evidências para os fabricantes.
+          Participei da atualização da equipe: as medições passaram de cerca de
+          300 Mbps para próximas de 500 Mbps.
+        </li>
+        <li>
+          Migrei o serviço de arquivos para uma VM Debian no Proxmox, além de
+          outras quatro VMs com apoio da consultoria. Acompanhei serviços com
+          Zabbix e Grafana.
+        </li>
+      </ul>
+      <h2>Formação</h2>
+      <p>
+        Sistemas de Informação · IFMG Ouro Branco · previsão de conclusão em
+        dezembro de 2027<br />Técnico em Redes de Computadores · Instituto
+        Técnico Paulista · julho de 2026
+      </p>
+      <h2>Tecnologias em prática</h2>
+      <ul>
+        <li>
+          Back-end e testes · Java 17, Spring Boot, APIs REST, MockMvc, Docker
+        </li>
+        <li>Automação · Python, Excel, APIs, cache local</li>
+        <li>Web e dispositivos · React, TypeScript, Supabase, ESP32, LoRa</li>
+        <li>Redes e infraestrutura · Linux, Proxmox, Zabbix, Grafana</li>
+      </ul>
+      <h2>Projetos</h2>
+      <h3>API de chamados · Java e Spring Boot</h3>
+      <p>
+        API REST para criar e consultar chamados, controlar transições e
+        registrar histórico em memória. Testes HTTP com MockMvc e execução com
+        Docker.
+      </p>
+      <p>https://github.com/Vitorhrm/spring-docker-app</p>
+      <h3>AgroSense · TCC em desenvolvimento</h3>
+      <p>
+        Estação ESP32 transmite leituras por LoRa ao receptor, que envia JSON
+        via HTTPS. API Node.js valida a coleta, PostgreSQL no Supabase registra
+        eventos únicos e o aplicativo React/TypeScript exibe o histórico
+        autorizado. Protótipo testado em bancada.
+      </p>
+      <p>https://github.com/Vitorhrm/Agrosense</p>
+      <h3>MAC-Fabricante · Python</h3>
+      <p>
+        Normalização de endereços MAC em planilha e cache local por prefixo OUI.
+      </p>
+      <p>https://github.com/Vitorhrm/MAC-Fabricante</p>
+      <h3>Conexões SI · JavaScript</h3>
+      <p>
+        Mapa interativo de afinidades entre disciplinas e carreiras de Sistemas
+        de Informação.
+      </p>
+      <p>https://github.com/Vitorhrm/SADtrab</p>
+    </section>
+  </body>
+</html>

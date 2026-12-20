@@ -1,0 +1,67 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 520 220"
+  width="520"
+  height="220"
+>
+  <style>
+    :root {
+      color: #131c2b;
+    }
+    .l {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+    .a {
+      stroke: #006d65;
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    .s {
+      fill: #ffffff;
+      stroke: #a0aab8;
+      stroke-width: 1.5;
+    }
+    .t {
+      fill: currentColor;
+      font:
+        600 15px "Segoe UI",
+        system-ui;
+    }
+    .m {
+      fill: #475569;
+      font:
+        13px "Segoe UI",
+        system-ui;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color: #f1f5fa;
+      }
+      .s {
+        fill: #151e2c;
+        stroke: #7e93ac;
+      }
+      .a {
+        stroke: #65d8c1;
+      }
+      .m {
+        fill: #b7c3d4;
+      }
+    }
+  </style>
+  <rect class="s" x="12" y="35" width="222" height="49" rx="8" />
+  <rect class="s" x="12" y="123" width="222" height="49" rx="8" />
+  <path class="a" d="M234 60h31l44 50m-75 38h31l44-38m0 0h26" />
+  <rect class="s" x="335" y="74" width="171" height="72" rx="10" />
+  <text class="t" x="28" y="65">00:11:22</text>
+  <text class="m" x="105" y="65">:AA:01:01</text>
+  <text class="t" x="28" y="153">00:11:22</text>
+  <text class="m" x="105" y="153">:BB:02:02</text>
+  <text class="t" x="352" y="102">Cache OUI</text>
+  <text class="m" x="352" y="124">1 consulta externa</text>
+  <text class="m" x="12" y="205">Mesmo prefixo, dois equipamentos</text>
+</svg>
