@@ -11,6 +11,9 @@
   background: #fff;
 }
 body {
+  font:
+    10.5pt/1.35 system-ui,
+    sans-serif;
   margin: 0;
   background: white;
   color: #222;
